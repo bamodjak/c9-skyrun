@@ -425,8 +425,11 @@ canvas {
 }
 
 .keys button {
+  min-width: 0;
+  width: 100%;
   aspect-ratio: 1.1;
-  min-height: 46px;
+  min-height: 40px;
+  padding: 0;
   border-radius: 14px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.14);
@@ -443,6 +446,22 @@ canvas {
 .keys .wide {
   grid-column: span 2;
   aspect-ratio: auto;
+}
+
+@media (max-width: 640px) {
+  .keys {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    width: 94vw;
+  }
+  .keys button {
+    font-size: 20px;
+    border-radius: 12px;
+  }
+  .keys .wide {
+    grid-column: span 3;
+    min-height: 48px;
+  }
 }
 
 .keys .ok {
@@ -546,5 +565,54 @@ canvas {
 @media (prefers-reduced-motion: reduce) {
   .pulse {
     animation: none;
+  }
+}
+
+/* ---------- short screens (phones in landscape) */
+@media (max-height: 520px) {
+  .screen {
+    gap: 8px;
+    padding: 10px 16px;
+  }
+  .logo {
+    font-size: clamp(44px, 16vh, 96px);
+  }
+  .tag, .cta {
+    font-size: 15px;
+  }
+  .cta {
+    padding: 10px 24px;
+    margin-top: 0;
+  }
+  .panel {
+    padding: 8px 16px;
+  }
+  .how svg {
+    height: 28px;
+  }
+  .slots {
+    gap: 10px;
+  }
+  .slot {
+    width: 52px;
+    height: 56px;
+    font-size: 34px;
+  }
+  .keys {
+    grid-template-columns: repeat(13, 1fr);
+    gap: 5px;
+    width: min(900px, 96vw);
+  }
+  .keys button {
+    aspect-ratio: auto;
+    min-height: 0;
+    height: min(40px, 9vh);
+    font-size: 16px;
+    border-radius: 10px;
+  }
+  .keys .wide {
+    grid-column: span 4;
+    min-height: 0;
+    height: min(40px, 9vh);
   }
 }
