@@ -42,7 +42,7 @@ let shots = 0;
 while (Date.now() - t0 < 77_000 && (await state()) === "playing") {
   const ts = await page.evaluate(() => {
     const r = window["__skyrun"].run;
-    return r ? r.targets.map(t => ({ x: t.x, y: t.y, k: t.kind, age: r.elapsed - t.born, el: r.elapsed })) : [];
+    return r ? r.targets.map(t => ({ x: t.x, y: t.y, k: t.kind, age: t.age, el: r.elapsed })) : [];
   });
   const t = ts.find(x => x.k !== "storm" && x.age > 280);
   if (t) await page.touchscreen.tap(t.x, t.y);

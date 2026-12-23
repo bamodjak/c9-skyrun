@@ -5,11 +5,12 @@
   <meta name="viewport"
         content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#0b4f8a">
-  <meta name="description" content="SkyRun: a 75-second touch reflex run built for an esports event booth.">
+  <meta name="description" content="SkyRun: a tap-reflex sky game for an esports event booth. 75-second Challenge with a live leaderboard, plus 7 sky levels.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>SkyRun · booth reflex run</title>
+  <title>SkyRun · booth reflex game</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -17,56 +18,96 @@
 <canvas id="sky" aria-label="SkyRun play field"></canvas>
 
 <div id="hud" class="hide" aria-live="off">
-  <div class="hud-block"><span class="hud-label">Score</span><span id="hudScore" class="hud-num">0</span></div>
+  <div class="hud-block">
+    <span class="hud-label">Score</span><span id="hudScore" class="hud-num">0</span>
+  </div>
   <div class="hud-mid">
     <div id="hudPhase" class="hud-phase">Lift-off</div>
     <div class="timebar"><i id="hudTime"></i></div>
+    <div id="hudBoss" class="bossbar hide"><i id="hudBossHp"></i><span>Tempest</span></div>
+    <div id="hudPowers" class="powers"></div>
   </div>
-  <div class="hud-block right"><span class="hud-label">Combo</span><span id="hudCombo" class="hud-num">x1</span></div>
+  <div class="hud-block right">
+    <span class="hud-label">Combo</span><span id="hudCombo" class="hud-num">x1</span>
+    <div class="combometer"><i id="hudComboBar"></i></div>
+  </div>
+  <button id="pauseBtn" class="pausebtn" aria-label="Pause">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+  </button>
 </div>
 
 <div id="banner" class="banner"></div>
+<div id="callout" class="callout"></div>
 
 <section id="attract" class="screen">
-  <div class="brandline" id="eventName">Cloud9 booth · fan challenge</div>
-  <h1 class="logo">SKY<span>RUN</span></h1>
-  <p class="tag">75 seconds. Tap the clouds. Climb the board.</p>
+  <div class="att-hero">
+    <div class="brandline" id="eventName">Cloud9 booth · fan challenge</div>
+    <h1 class="logo">SKY<span>RUN</span></h1>
+    <p class="tag">Tap the clouds. Skip the storms. Climb the board.</p>
+    <div class="cta pulse">TAP TO PLAY<small>75-second Challenge</small></div>
+    <button id="levelsBtn" class="ghostbtn">★ Sky Levels <span id="starCount">0/21</span></button>
+  </div>
   <div class="panel" id="attractPanel"></div>
-  <div class="cta pulse">TAP ANYWHERE TO PLAY</div>
   <div class="foot">An original fan game by Orbsat Labs · not affiliated with any game publisher</div>
 </section>
 
+<section id="levels" class="screen hide" aria-label="Level select">
+  <div class="lv-head">
+    <button id="levelsBack" class="ghostbtn small">‹ Back</button>
+    <h2>Sky Levels</h2>
+    <div class="lv-stars" id="levelsStars">★ 0/21</div>
+  </div>
+  <div id="levelGrid" class="lv-grid"></div>
+</section>
+
 <section id="countdown" class="screen hide">
+  <div id="countLevel" class="countlevel">Challenge</div>
   <div id="countNum" class="countnum">3</div>
-  <div class="countsub">Tap clouds · skip storms</div>
+  <div id="countSub" class="countsub">Tap clouds · skip storms</div>
+</section>
+
+<section id="paused" class="screen hide" aria-label="Paused">
+  <div class="res-title">PAUSED</div>
+  <div id="pausedInfo" class="paused-info"></div>
+  <button id="resumeBtn" class="bigbtn gold">Resume</button>
+  <button id="quitBtn" class="ghostbtn">Quit run</button>
 </section>
 
 <section id="results" class="screen hide">
-  <div class="res-title">RUN COMPLETE</div>
-  <div id="resScore" class="res-score">0</div>
-  <div id="resRank" class="res-rank">Cumulus</div>
-  <div class="stats" id="resStats"></div>
-  <div id="resBoard" class="res-board"></div>
-  <button id="resNext" class="bigbtn">Next player</button>
-  <div class="foot">Tap anywhere to continue</div>
+  <div class="res-main">
+    <div class="res-title" id="resTitle">RUN COMPLETE</div>
+    <div id="resScore" class="res-score">0</div>
+    <div id="resStars" class="res-stars hide"><i>★</i><i>★</i><i>★</i></div>
+    <div id="resRank" class="res-rank">Cumulus</div>
+  </div>
+  <div class="res-side">
+    <div class="stats" id="resStats"></div>
+    <div id="resBoard" class="res-board"></div>
+    <div class="res-btns">
+      <button id="resRetry" class="bigbtn ghost hide">Retry</button>
+      <button id="resNext" class="bigbtn">Next player</button>
+    </div>
+  </div>
 </section>
 
-<section id="initials" class="screen hide">
-  <div class="res-title">YOU MADE TODAY'S BOARD</div>
-  <div class="slots"><span id="slot0" class="slot on">_</span><span id="slot1" class="slot">_</span><span id="slot2"
-                                                                                                          class="slot">_</span>
-  </div>
-  <div id="keys" class="keys"></div>
-  <div class="foot" id="initFoot">Enter your initials · saves automatically</div>
+<section id="name" class="screen hide" aria-label="Enter your name">
+  <div class="res-title" id="nameTitle">YOU MADE TODAY'S BOARD</div>
+  <div class="namebox"><span id="nameText"></span><i class="caret"></i><small id="nameCount">0/12</small></div>
+  <div id="kbd" class="kbd"></div>
+  <div class="foot" id="nameFoot">Up to 12 letters, numbers or spaces · Skip saves as FAN</div>
 </section>
 
 <section id="operator" class="screen op hide" aria-label="Operator menu">
   <h2>Booth operator</h2>
   <div class="op-grid">
     <button data-op="sound" class="opbtn">Sound: on</button>
+    <button data-op="music" class="opbtn">Music: on</button>
+    <button data-op="haptics" class="opbtn">Vibration: on</button>
     <button data-op="full" class="opbtn">Fullscreen</button>
     <button data-op="board" class="opbtn">Open leaderboard screen</button>
     <button data-op="csv" class="opbtn">Export scores (CSV)</button>
+    <button data-op="unlock" class="opbtn">Unlock all levels: off</button>
+    <button data-op="resetlevels" class="opbtn warn">Reset level progress</button>
     <button data-op="clearday" class="opbtn warn">Clear today's scores</button>
     <button data-op="clearall" class="opbtn warn">Clear ALL scores</button>
   </div>

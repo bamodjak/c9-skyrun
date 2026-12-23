@@ -1,24 +1,13 @@
-// Local, offline leaderboard. Pure functions over a plain array; the page
-// decides where it is stored (localStorage on the booth device).
+// Local, offline leaderboard for the booth Challenge. Pure functions over a
+// plain array; the page decides where it is stored (localStorage).
 
 import { KIOSK } from "./config.js";
+import { DEFAULT_NAME, validateName } from "./names.js";
 
+// v1 key kept on purpose: scores from a v1 booth carry over (3-letter
+// initials are valid names).
 export const STORAGE_KEY = "skyrun.v1.scores";
-export const DEFAULT_INITIALS = "FAN";
-
-const BLOCKED = new Set([
-  "ASS", "FUK", "FCK", "FUC", "SEX", "KKK", "NIG", "FAG", "CUM", "TIT",
-  "DIK", "DIC", "COC", "NAZ", "WTF", "STD", "PIS", "POO", "GAY", "JEW",
-]);
-
-export const INITIAL_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-/** Uppercase A-Z/0-9, exactly 3 chars; blocked or empty input becomes FAN. */
-export function sanitizeInitials(input) {
-  const s = String(input ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 3);
-  if (s.length === 0 || BLOCKED.has(s)) return DEFAULT_INITIALS;
-  return s.padEnd(3, "-");
-}
+export { DEFAULT_NAME };
 
 /**
  * Local calendar day for a timestamp, e.g. "2027-03-18".
@@ -38,7 +27,22 @@ function isEntry(e) {
   return e && typeof e === "object"
     && Number.isFinite(e.score) && e.score >= 0
     && Number.isFinite(e.ts)
-    && typeof e.initials === "string";
+    && (typeof e.name === "string" || typeof e.initials === "string");
+}
+
+const num = v => (Number.isFinite(v) ? v : 0);
+
+/** A stored entry in its current shape; the name is always re-validated. */
+export function normalizeEntry(e) {
+  return {
+    id: String(e.id ?? `${e.ts}-${e.score}`),
+    name: validateName(e.name ?? String(e.initials).replace(/-+$/, "")).name,
+    score: Math.round(e.score),
+    ts: e.ts,
+    accuracy: num(e.accuracy),
+    avgReactionMs: num(e.avgReactionMs),
+    bestStreak: num(e.bestStreak),
+  };
 }
 
 /** Parse stored JSON; anything corrupt is dropped instead of crashing the booth. */
@@ -47,14 +51,7 @@ export function parseScores(raw) {
   try {
     const data = JSON.parse(raw);
     if (!Array.isArray(data)) return [];
-    return data.filter(isEntry).map(e => ({
-      id: String(e.id ?? `${e.ts}-${e.score}`),
-      initials: sanitizeInitials(e.initials),
-      score: Math.round(e.score),
-      ts: e.ts,
-      accuracy: Number.isFinite(e.accuracy) ? e.accuracy : 0,
-      avgReactionMs: Number.isFinite(e.avgReactionMs) ? e.avgReactionMs : 0,
-    })).sort(compare);
+    return data.filter(isEntry).map(normalizeEntry).sort(compare);
   } catch {
     return [];
   }
@@ -66,8 +63,7 @@ export function serializeScores(entries) {
 
 /** Return a new array with the entry inserted, sorted, and capped. */
 export function insertScore(entries, entry, max = KIOSK.storedScoresMax) {
-  const e = { ...entry, initials: sanitizeInitials(entry.initials) };
-  return [...entries, e].sort(compare).slice(0, max);
+  return [...entries, normalizeEntry(entry)].sort(compare).slice(0, max);
 }
 
 /**
@@ -82,7 +78,7 @@ export function topScores(entries, n = KIOSK.leaderboardSize, { day = null, tzOf
 }
 
 /**
- * Would this score make today's board? Zero never qualifies.
+ * Would this score make the day's board? Zero never qualifies.
  * @param {Array<object>} entries
  * @param {number} score
  * @param {{day?: string|null, n?: number, tzOffsetMin?: number}} [opts]
@@ -99,14 +95,23 @@ export function rankOf(list, id) {
   return i < 0 ? 0 : i + 1;
 }
 
+/** Rank a score would get on a list (1-based), without inserting it. */
+export function rankForScore(list, score) {
+  let r = 1;
+  for (const e of list) if (e.score >= score) r++;
+  return r;
+}
+
 export function removeDay(entries, day, tzOffsetMin) {
   return entries.filter(e => dayKey(e.ts, tzOffsetMin) !== day);
 }
 
+const csvCell = v => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, "\"\"")}"` : String(v));
+
 export function toCSV(entries, tzOffsetMin) {
-  const rows = [["rank", "initials", "score", "accuracy_pct", "avg_reaction_ms", "day", "timestamp_iso"]];
+  const rows = [["rank", "name", "score", "accuracy_pct", "avg_reaction_ms", "best_streak", "day", "timestamp_iso"]];
   [...entries].sort(compare).forEach((e, i) => {
-    rows.push([i + 1, e.initials, e.score, e.accuracy, e.avgReactionMs, dayKey(e.ts, tzOffsetMin), new Date(e.ts).toISOString()]);
+    rows.push([i + 1, e.name, e.score, e.accuracy, e.avgReactionMs, e.bestStreak ?? 0, dayKey(e.ts, tzOffsetMin), new Date(e.ts).toISOString()]);
   });
-  return rows.map(r => r.join(",")).join("\n") + "\n";
+  return rows.map(r => r.map(csvCell).join(",")).join("\n") + "\n";
 }
