@@ -1,0 +1,15 @@
+{
+  "name": "skyrun",
+  "version": "1.0.0",
+  "description": "SkyRun: a 75-second touch reflex run for an esports event booth (Cloud9 x JetBrains hackathon, Event Mini Game).",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Orbsat Labs",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "serve": "node tools/serve.mjs",
+    "deploy": "node tools/deploy.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

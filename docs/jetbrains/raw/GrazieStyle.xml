@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>96</line>
+  <module>skyrun</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="GrazieStyle" severity="STYLE_SUGGESTION" attribute_key="TEXT_STYLE_SUGGESTION">Style</problem_class>
+  <description>Would you like to insert '©'?</description>
+  <highlighted_element>(c)</highlighted_element>
+  <language>Markdown</language>
+  <offset>39</offset>
+  <length>3</length>
+</problem>
+</problems>

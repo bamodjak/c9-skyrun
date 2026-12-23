@@ -1,0 +1,36 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/tools/deploy.mjs</file>
+  <line>60</line>
+  <module>skyrun</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tools/deploy.mjs" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>Invalid number of arguments, expected 0</description>
+  <highlighted_element>(&quot;base64&quot;)</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>55</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tools/deploy.mjs</file>
+  <line>60</line>
+  <module>skyrun</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tools/deploy.mjs" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>Invalid number of arguments, expected 2</description>
+  <highlighted_element>(&quot;hex&quot;)</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>88</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tools/deploy.mjs</file>
+  <line>90</line>
+  <module>skyrun</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tools/deploy.mjs" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>Invalid number of arguments, expected 0</description>
+  <highlighted_element>(&quot;base64&quot;)</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>43</offset>
+  <length>10</length>
+</problem>
+</problems>

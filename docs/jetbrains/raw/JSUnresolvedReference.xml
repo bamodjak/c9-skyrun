@@ -1,0 +1,26 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/tools/serve.mjs</file>
+  <line>32</line>
+  <module>skyrun</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tools/serve.mjs" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>&lt;html&gt;Unresolved function or method &lt;code&gt;&lt;span style=&quot;&quot;&gt;listen()&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>listen</highlighted_element>
+  <language>JavaScript</language>
+  <offset>3</offset>
+  <length>6</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tools/smoke.mjs</file>
+  <line>76</line>
+  <module>skyrun</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tools/smoke.mjs" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>&lt;html&gt;Unresolved function or method &lt;code&gt;&lt;span style=&quot;&quot;&gt;allTextContents()&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>allTextContents</highlighted_element>
+  <language>JavaScript</language>
+  <offset>46</offset>
+  <length>15</length>
+</problem>
+</problems>

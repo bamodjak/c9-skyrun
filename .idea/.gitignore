@@ -1,0 +1,6 @@
+# per-user IDE state stays local; shared project settings are committed
+/workspace.xml
+/shelf/
+/usage.statistics.xml
+/dataSources*
+/httpRequests/

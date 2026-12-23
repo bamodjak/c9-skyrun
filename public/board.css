@@ -1,0 +1,139 @@
+:root {
+  --deep: #0a2f6b;
+  --gold: #ffd75e;
+  --line: rgba(255, 255, 255, .18);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  color: #fff;
+  font-family: var(--font), sans-serif;
+  background: linear-gradient(#0a2f6b, #1468c8 60%, #5cc2ff) fixed;
+}
+
+header {
+  text-align: center;
+  padding: 3vh 2vw 1vh;
+}
+
+.eyebrow {
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  opacity: .85;
+  font-size: clamp(12px, 1.4vw, 20px);
+}
+
+h1 {
+  margin: .2em 0;
+  font-size: clamp(48px, 7vw, 120px);
+  font-weight: 900;
+  line-height: .9;
+}
+
+h1 span {
+  color: #bfe9ff;
+}
+
+h1 small {
+  display: block;
+  font-size: .22em;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-top: .4em;
+}
+
+.clock {
+  opacity: .8;
+  font-variant-numeric: tabular-nums;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+  padding: 2vh 4vw;
+}
+
+h2 {
+  margin: 0 0 1vh;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  font-size: clamp(16px, 1.8vw, 28px);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 3em 1fr auto;
+  align-items: center;
+  gap: 1em;
+  padding: .55em .9em;
+  margin-bottom: .5em;
+  border-radius: 16px;
+  background: rgba(6, 30, 70, .5);
+  border: 1px solid var(--line);
+  font-size: clamp(18px, 2.3vw, 40px);
+}
+
+.list li:first-child {
+  background: rgba(255, 215, 94, .22);
+  border-color: var(--gold);
+}
+
+.list .r {
+  opacity: .7;
+  font-weight: 800;
+}
+
+.list .n {
+  font-weight: 900;
+  letter-spacing: .15em;
+}
+
+.list .s {
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.list li.new {
+  animation: flash 1.2s ease 3;
+  color: var(--gold);
+}
+
+@keyframes flash {
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 4px rgba(255, 215, 94, .5);
+  }
+}
+
+.empty {
+  opacity: .8;
+  font-size: clamp(16px, 2vw, 28px);
+  padding: 1em 0;
+}
+
+footer {
+  text-align: center;
+  padding: 2vh;
+  font-size: clamp(14px, 1.6vw, 24px);
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}

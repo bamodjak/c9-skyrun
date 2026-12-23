@@ -1,0 +1,12 @@
+# `npx wrangler deploy` works too; tools/deploy.mjs does the same through the
+# Cloudflare REST API with no dependencies.
+name = "c9-skyrun"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"

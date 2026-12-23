@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/tools/smoke.mjs</file>
+  <line>11</line>
+  <module>skyrun</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tools/smoke.mjs" />
+  <problem_class id="NpmUsedModulesInstalled" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Missing module dependency</problem_class>
+  <description>Module is not installed</description>
+  <highlighted_element>&quot;playwright&quot;</highlighted_element>
+  <language>JavaScript</language>
+  <offset>25</offset>
+  <length>12</length>
+</problem>
+</problems>

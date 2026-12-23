@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b4f8a">
+  <title>SkyRun · Live leaderboard</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+<header>
+  <div class="eyebrow" id="eventName">Cloud9 booth · fan challenge</div>
+  <h1>SKY<span>RUN</span> <small>live leaderboard</small></h1>
+  <div class="clock" id="clock"></div>
+</header>
+<main>
+  <section><h2>Today</h2>
+    <ol id="today" class="list"></ol>
+  </section>
+  <section><h2>All-time</h2>
+    <ol id="alltime" class="list"></ol>
+  </section>
+</main>
+<footer id="latest">Play on the booth tablet · 75 seconds · beat the top score</footer>
+<script type="module" src="src/board.js"></script>
+</body>
+</html>

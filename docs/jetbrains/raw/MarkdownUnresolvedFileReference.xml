@@ -1,0 +1,102 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>12</line>
+  <module>skyrun</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownUnresolvedFileReference" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unresolved file references</problem_class>
+  <description>Cannot resolve directory 'screenshots'</description>
+  <highlighted_element>screenshots</highlighted_element>
+  <language>Markdown</language>
+  <offset>23</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>12</line>
+  <module>skyrun</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownUnresolvedFileReference" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unresolved file references</problem_class>
+  <description>Cannot resolve file 'attract.png'</description>
+  <highlighted_element>attract.png</highlighted_element>
+  <language>Markdown</language>
+  <offset>35</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>16</line>
+  <module>skyrun</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownUnresolvedFileReference" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unresolved file references</problem_class>
+  <description>Cannot resolve directory 'screenshots'</description>
+  <highlighted_element>screenshots</highlighted_element>
+  <language>Markdown</language>
+  <offset>19</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>16</line>
+  <module>skyrun</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownUnresolvedFileReference" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unresolved file references</problem_class>
+  <description>Cannot resolve file 'gameplay-storm.png'</description>
+  <highlighted_element>gameplay-storm.png</highlighted_element>
+  <language>Markdown</language>
+  <offset>31</offset>
+  <length>18</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>16</line>
+  <module>skyrun</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownUnresolvedFileReference" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unresolved file references</problem_class>
+  <description>Cannot resolve directory 'screenshots'</description>
+  <highlighted_element>screenshots</highlighted_element>
+  <language>Markdown</language>
+  <offset>69</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>16</line>
+  <module>skyrun</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownUnresolvedFileReference" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unresolved file references</problem_class>
+  <description>Cannot resolve file 'results.png'</description>
+  <highlighted_element>results.png</highlighted_element>
+  <language>Markdown</language>
+  <offset>81</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>16</line>
+  <module>skyrun</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownUnresolvedFileReference" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unresolved file references</problem_class>
+  <description>Cannot resolve directory 'screenshots'</description>
+  <highlighted_element>screenshots</highlighted_element>
+  <language>Markdown</language>
+  <offset>116</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>16</line>
+  <module>skyrun</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownUnresolvedFileReference" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unresolved file references</problem_class>
+  <description>Cannot resolve file 'leaderboard-screen.png'</description>
+  <highlighted_element>leaderboard-screen.png</highlighted_element>
+  <language>Markdown</language>
+  <offset>128</offset>
+  <length>22</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>92</line>
+  <module>skyrun</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownUnresolvedFileReference" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unresolved file references</problem_class>
+  <description>Cannot resolve file 'README.md'</description>
+  <highlighted_element>README.md</highlighted_element>
+  <language>Markdown</language>
+  <offset>46</offset>
+  <length>9</length>
+</problem>
+</problems>

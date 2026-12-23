@@ -1,0 +1,6 @@
+node_modules/
+.deploy-state.json
+.idea/workspace.xml
+.idea/shelf/
+*.log
+.DS_Store
